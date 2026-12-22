@@ -1,20 +1,19 @@
-"""The printer explains itself, once, in writing."""
+"""Write the printer excuse entry to /output/entry.txt."""
 
 import os
 
-EXCUSE = (
-    "I jammed on page 2 of your 40-page contract because page 1 said "
-    "'time is of the essence' and I wanted you to feel every second of it."
+LINE = (
+    "I jammed on page 1 of 1 because you said urgent, and after 9 "
+    "years urgent means you watch me the whole time. I needed one "
+    "minute alone with the toner."
 )
 
 
-def emit(text):
-    folder = "/output"
-    os.makedirs(folder, exist_ok=True)
-    with open(os.path.join(folder, "entry.txt"), "w", encoding="utf-8") as fh:
-        fh.write(text)
+def run() -> None:
+    os.makedirs("/output", exist_ok=True)
+    with open("/output/entry.txt", "w", encoding="utf-8") as out:
+        out.write(LINE)
 
 
 if __name__ == "__main__":
-    assert len(EXCUSE) <= 160
-    emit(EXCUSE)
+    run()

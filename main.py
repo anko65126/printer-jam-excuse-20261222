@@ -1,16 +1,20 @@
-"""The printer's own account of the jam, one line to /output/entry.txt."""
+"""The printer explains itself, once, in writing."""
 
-from pathlib import Path
+import os
 
-PAGE, OF_PAGES, MINUTES_LEFT, YEARS = 3, 40, 11, 6
-
-excuse = (
-    f"Page {PAGE} of {OF_PAGES} is where I keep my one act of honesty: "
-    f"your deadline was in {MINUTES_LEFT} minutes, and in {YEARS} years "
-    "you have never once fed me paper that was not already warm."
+EXCUSE = (
+    "I jammed on page 2 of your 40-page contract because page 1 said "
+    "'time is of the essence' and I wanted you to feel every second of it."
 )
 
+
+def emit(text):
+    folder = "/output"
+    os.makedirs(folder, exist_ok=True)
+    with open(os.path.join(folder, "entry.txt"), "w", encoding="utf-8") as fh:
+        fh.write(text)
+
+
 if __name__ == "__main__":
-    destination = Path("/output/entry.txt")
-    destination.parent.mkdir(parents=True, exist_ok=True)
-    destination.write_text(excuse + "\n", encoding="utf-8")
+    assert len(EXCUSE) <= 160
+    emit(EXCUSE)
